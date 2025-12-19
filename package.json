@@ -1,0 +1,23 @@
+{
+  "name": "ecom_analytics",
+  "version": "1.0.0",
+  "description": "A read-heavy analytics backend for an e-commerce system that uses MongoDB aggregation pipelines, indexing, and query optimization.",
+  "keywords": [
+    "aggregation",
+    "pipelines",
+    "indexing",
+    "query",
+    "optimization"
+  ],
+  "license": "ISC",
+  "author": "himanshu mahajan",
+  "type": "module",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "dependencies": {
+    "express": "^5.2.1",
+    "mongoose": "^9.0.2"
+  }
+}
