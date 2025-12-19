@@ -76,7 +76,38 @@ const analysisOverview = asyncHandler(async (req, res) => {
 });
 
 //Module 2: Monthly Trends(Show monthly orders and revenue trends)
-const analysisMonthlyTrends = asyncHandler(async (req, res) => {});
+const analysisMonthlyTrends = asyncHandler(async (req, res) => {
+  const monthlyTrend = await Order.aggregate([
+    {
+      $group: {
+        _id: { $month: "$createdAt" },
+        ordersPlaced: { $sum: 1 },
+      },
+    },
+    {
+      $project: {
+        _id: 0,
+        month: "$_id", // Renames _id to month in one step
+        ordersPlaced: 1,
+      },
+    },
+    {
+      $sort: { month: 1 },
+    },
+  ]);
+
+  // console.log(monthlyTrend);
+
+  res
+    .status(200)
+    .json(
+      new ApiResponse(
+        200,
+        monthlyTrend,
+        "Monthly orders statiscs generated successfully"
+      )
+    );
+});
 
 //Module 3: Top Users by Spending(Identify top customers by spending.)
 const userFilter = asyncHandler(async (req, res) => {});
