@@ -110,6 +110,54 @@ const analysisMonthlyTrends = asyncHandler(async (req, res) => {
 });
 
 //Module 3: Top Users by Spending(Identify top customers by spending.)
-const userFilter = asyncHandler(async (req, res) => {});
+const userFilter = asyncHandler(async (req, res) => {
+  const topUsers = await Order.aggregate([
+    {
+      $match: {
+        status: "delivered",
+      },
+    },
+    {
+      $group: {
+        _id: "$userId",
+        totalSpent: {
+          $sum: "$amount",
+        },
+      },
+    },
+    {
+      $lookup: {
+        from: "users",
+        localField: "_id",
+        foreignField: "_id",
+        as: "user",
+      },
+    },
+    {
+      $unwind: {
+        path: "$user",
+      },
+    },
+    {
+      $project: {
+        _id: 0,
+        totalSpent: 1,
+        name: "$user.name",
+      },
+    },
+    {
+      $sort: {
+        totalSpent: -1,
+      },
+    },
+    { $limit: 3 },
+  ]);
+
+  res
+    .status(200)
+    .json(
+      new ApiResponse(200, topUsers, "Top active users fetched successfully")
+    );
+});
 
 export { analysisOverview, analysisMonthlyTrends, userFilter, find_user };
