@@ -118,6 +118,13 @@ const userFilter = asyncHandler(async (req, res) => {
       },
     },
     {
+      //reduce document payload early
+      $project: {
+        userId: 1,
+        amount: 1,
+      },
+    },
+    {
       $group: {
         _id: "$userId",
         totalSpent: {
@@ -125,6 +132,12 @@ const userFilter = asyncHandler(async (req, res) => {
         },
       },
     },
+    {
+      $sort: {
+        totalSpent: -1,
+      },
+    },
+    { $limit: 3 },
     {
       $lookup: {
         from: "users",
@@ -145,12 +158,6 @@ const userFilter = asyncHandler(async (req, res) => {
         name: "$user.name",
       },
     },
-    {
-      $sort: {
-        totalSpent: -1,
-      },
-    },
-    { $limit: 3 },
   ]);
 
   res
